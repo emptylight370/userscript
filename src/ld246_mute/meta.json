@@ -1,0 +1,18 @@
+{
+  "$schema": "../meta.schema.json",
+  "name": {
+    "": "Liu Yun forum video auto mute",
+    "zh-CN": "链滴社区视频自动静音"
+  },
+  "version": "1.0.2",
+  "description": {
+    "": "Auto mute video after load page",
+    "zh-CN": "页面加载后自动静音视频"
+  },
+  "icon": "https://ld246.com/images/favicon-dark.png",
+  "match": ["https://ld246.com/article/*", "https://liuyun.io/article/*"],
+  "custom": {
+    "require": "https://scriptcat.org/lib/2253/1.0.1/show_message.js?sha384-Q0BbaLOJiTRt8J+rVUJmEyfqypzuAkkSPFfCETaElFACP1VhsCv9HVf9pXP5grl1",
+    "run-at": "document-end"
+  }
+}

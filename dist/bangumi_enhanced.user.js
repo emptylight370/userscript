@@ -2,7 +2,7 @@
 // @name               Bangumi Enhanced
 // @name:zh-CN         Bangumi增强
 // @namespace          https://github.com/emptylight370/userscript
-// @version            1.5.1
+// @version            1.5.2
 // @author             EmptyLight
 // @description        Add some actions to bangumi.
 // @description:zh-CN  为bangumi添加一些功能。
@@ -18,6 +18,7 @@
 // @grant              GM_registerMenuCommand
 // @grant              GM_setClipboard
 // @grant              GM_setValue
+// @run-at             document-end
 // ==/UserScript==
 
 (function() {

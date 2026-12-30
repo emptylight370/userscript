@@ -19,6 +19,13 @@
           "additionalProperties": { "type": "string" }
         }
       ]
+    },
+    "iarray": {
+      "description": "对应 vite-plugin-monkey 的 IArray<string>：单条字符串或多条字符串数组，数组时输出多条同键元数据行",
+      "oneOf": [
+        { "type": "string" },
+        { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      ]
     }
   },
   "properties": {
@@ -57,7 +64,8 @@
     },
     "background": {
       "type": "boolean",
-      "description": "ScriptCat 后台脚本，输出无值的 @background 行；配置后 match/include 可省略"
+      "description": "ScriptCat 后台脚本，输出无值的 @background 行；配置后 match/include 可省略",
+      "default": true
     },
     "crontab": {
       "type": "string",
@@ -68,32 +76,20 @@
       "description": "附加元数据键值对，经 $extra 写入脚本头（@source 由 homepage 自动拼接；@grant 禁止在此配置）。以下为常用键，未列出的键同样可用",
       "properties": {
         "exclude": {
-          "description": "排除规则 @exclude，可多条",
-          "anyOf": [
-            { "type": "string" },
-            { "type": "array", "items": { "type": "string" }, "minItems": 1 }
-          ]
+          "$ref": "#/definitions/iarray",
+          "description": "排除规则 @exclude，可多条"
         },
         "connect": {
-          "description": "GM_xmlhttpRequest 允许的跨域主机 @connect，每个目标主机一条，可多条",
-          "anyOf": [
-            { "type": "string" },
-            { "type": "array", "items": { "type": "string" }, "minItems": 1 }
-          ]
+          "$ref": "#/definitions/iarray",
+          "description": "GM_xmlhttpRequest 允许的跨域主机 @connect，每个目标主机一条，可多条"
         },
         "require": {
-          "description": "外部脚本库 @require（建议带 SRI 完整性校验），可多条",
-          "anyOf": [
-            { "type": "string" },
-            { "type": "array", "items": { "type": "string" }, "minItems": 1 }
-          ]
+          "$ref": "#/definitions/iarray",
+          "description": "外部脚本库 @require（建议带 SRI 完整性校验），可多条"
         },
         "resource": {
-          "description": "GM 资源文件 @resource，每条格式为 \"资源名 URL\"",
-          "anyOf": [
-            { "type": "string" },
-            { "type": "array", "items": { "type": "string" }, "minItems": 1 }
-          ]
+          "$ref": "#/definitions/iarray",
+          "description": "GM 资源文件 @resource，每条格式为 \"资源名 URL\""
         },
         "run-at": {
           "description": "注入时机 @run-at；各管理器默认值不同（TM 默认 idle、VM/GM/Safari 默认 end），建议显式声明",
@@ -126,10 +122,7 @@
         }
       },
       "additionalProperties": {
-        "anyOf": [
-          { "type": "string" },
-          { "type": "array", "items": { "type": "string" } }
-        ]
+        "$ref": "#/definitions/iarray"
       }
     }
   },

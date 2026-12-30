@@ -1,0 +1,12 @@
+{
+  "$schema": "../meta.schema.json",
+  "name": "Itzmx签到脚本",
+  "version": "1.2.3",
+  "description": "自动完成itzmx论坛的签到",
+  "icon": "https://bbs.itzmx.com/favicon.ico",
+  "match": ["https://bbs.itzmx.com/*"],
+  "custom": {
+    "require": "https://scriptcat.org/lib/513/2.1.0/ElementGetter.js#sha256=aQF7JFfhQ7Hi+weLrBlOsY24Z2ORjaxgZNoni7pAz5U=",
+    "run-at": "document-end"
+  }
+}

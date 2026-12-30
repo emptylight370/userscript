@@ -1,18 +1,11 @@
 import { GM_getValue, GM_registerMenuCommand, GM_setValue } from '$';
 declare const elmGetter: typeof import('../types/element_getter').elmGetter;
 
-(async function () {
-  'use strict';
-
-  const lastrun = GM_getValue('lastrun', '0000');
-  const day = new Date().getDate().toString().padStart(2, '0');
-  const month = new Date().getMonth().toString().padStart(2, '0');
-  const today = month + day;
-  if (lastrun === today && GM_getValue('hasCheckin', false)) {
-    return;
-  }
-
-  // Your code here...
+const lastrun = GM_getValue('lastrun', '0000');
+const day = new Date().getDate().toString().padStart(2, '0');
+const month = (new Date().getMonth() + 1).toString().padStart(2, '0');
+const today = month + day;
+if (lastrun !== today && GM_getValue('hasCheckin', false)) {
   const check = await elmGetter.get('#qiandao', document, 10000);
   if (check) {
     const time = new Date().getMilliseconds();
@@ -53,7 +46,7 @@ declare const elmGetter: typeof import('../types/element_getter').elmGetter;
   } else {
     GM_setValue('hasCheckin', false);
   }
-})();
+}
 
 if (GM_getValue('clickCheckin', false)) {
   var isClick = GM_registerMenuCommand('✅点击签到按钮', () => {

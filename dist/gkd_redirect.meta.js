@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         GKD快照审查器跳转
 // @namespace    https://github.com/emptylight370/userscript
-// @version      1.1.3
+// @version      1.1.4
 // @author       EmptyLight
 // @description  重定向 i.gkd.li 到第三方快照审查器
 // @homepage     https://github.com/emptylight370/userscript

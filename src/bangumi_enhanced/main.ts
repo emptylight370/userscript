@@ -6,27 +6,23 @@ import {
 } from '$';
 declare const show_message: typeof import('../types/show_message').show_message;
 
-(function () {
-  'use strict';
-
-  // 查看动漫章节
-  if (location.href.match(/subject\/\d+\/ep$/i)) {
-    const eps = document.querySelector('div.line_detail');
-    const titles = eps?.querySelectorAll('h6');
-    titles?.forEach((title) => {
-      const aElement = title.querySelector('a');
-      const spanElement = title.querySelector('span.tip') as HTMLSpanElement;
-      if (aElement && aElement.textContent.length > 0) {
-        const copyBtn = copyTitle(aElement, /(?<=\d\.)(.+)/);
-        title.insertBefore(copyBtn, spanElement);
-      }
-      if (spanElement && spanElement.textContent.length > 0) {
-        const copyBtn = copyTitle(spanElement, /(?<=\/\s+)(.+)/);
-        title.appendChild(copyBtn);
-      }
-    });
-  }
-})();
+// 查看动漫章节
+if (location.href.match(/subject\/\d+\/ep$/i)) {
+  const eps = document.querySelector('div.line_detail');
+  const titles = eps?.querySelectorAll('h6');
+  titles?.forEach((title) => {
+    const aElement = title.querySelector('a');
+    const spanElement = title.querySelector('span.tip') as HTMLSpanElement;
+    if (aElement && aElement.textContent.length > 0) {
+      const copyBtn = copyTitle(aElement, /(?<=\d\.)(.+)/);
+      title.insertBefore(copyBtn, spanElement);
+    }
+    if (spanElement && spanElement.textContent.length > 0) {
+      const copyBtn = copyTitle(spanElement, /(?<=\/\s+)(.+)/);
+      title.appendChild(copyBtn);
+    }
+  });
+}
 
 // ANCHOR - 复制标题文本的函数
 /**

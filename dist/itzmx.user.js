@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Itzmx签到脚本
 // @namespace    https://github.com/emptylight370/userscript
-// @version      1.2.3
+// @version      1.2.4
 // @author       EmptyLight
 // @description  自动完成itzmx论坛的签到
 // @icon         https://bbs.itzmx.com/favicon.ico
@@ -17,17 +17,15 @@
 // @run-at       document-end
 // ==/UserScript==
 
-(function() {
+(async function() {
 	"use strict";
 	var _GM_getValue = (() => typeof GM_getValue != "undefined" ? GM_getValue : void 0)();
 	var _GM_registerMenuCommand = (() => typeof GM_registerMenuCommand != "undefined" ? GM_registerMenuCommand : void 0)();
 	var _GM_setValue = (() => typeof GM_setValue != "undefined" ? GM_setValue : void 0)();
-	(async function() {
-		"use strict";
-		const lastrun = _GM_getValue("lastrun", "0000");
-		const day = new Date().getDate().toString().padStart(2, "0");
-		const today = new Date().getMonth().toString().padStart(2, "0") + day;
-		if (lastrun === today && _GM_getValue("hasCheckin", false)) return;
+	var lastrun = _GM_getValue("lastrun", "0000");
+	var day = new Date().getDate().toString().padStart(2, "0");
+	var today = (new Date().getMonth() + 1).toString().padStart(2, "0") + day;
+	if (lastrun !== today && _GM_getValue("hasCheckin", false)) {
 		if (await elmGetter.get("#qiandao", document, 1e4)) {
 			const id = new Date().getMilliseconds() % 9;
 			let emo;
@@ -49,7 +47,7 @@
 			} else _GM_setValue("hasCheckin", false);
 			_GM_setValue("lastrun", today);
 		} else _GM_setValue("hasCheckin", false);
-	})();
+	}
 	if (_GM_getValue("clickCheckin", false)) var isClick = _GM_registerMenuCommand("✅点击签到按钮", () => {
 		switchCheckout();
 	});

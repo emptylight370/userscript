@@ -2,7 +2,7 @@
 // @name               Bangumi Enhanced
 // @name:zh-CN         Bangumi增强
 // @namespace          https://github.com/emptylight370/userscript
-// @version            1.5.0
+// @version            1.5.1
 // @author             EmptyLight
 // @description        Add some actions to bangumi.
 // @description:zh-CN  为bangumi添加一些功能。
@@ -26,21 +26,18 @@
 	var _GM_registerMenuCommand = (() => typeof GM_registerMenuCommand != "undefined" ? GM_registerMenuCommand : void 0)();
 	var _GM_setClipboard = (() => typeof GM_setClipboard != "undefined" ? GM_setClipboard : void 0)();
 	var _GM_setValue = (() => typeof GM_setValue != "undefined" ? GM_setValue : void 0)();
-	(function() {
-		"use strict";
-		if (location.href.match(/subject\/\d+\/ep$/i)) (document.querySelector("div.line_detail")?.querySelectorAll("h6"))?.forEach((title) => {
-			const aElement = title.querySelector("a");
-			const spanElement = title.querySelector("span.tip");
-			if (aElement && aElement.textContent.length > 0) {
-				const copyBtn = copyTitle(aElement, /(?<=\d\.)(.+)/);
-				title.insertBefore(copyBtn, spanElement);
-			}
-			if (spanElement && spanElement.textContent.length > 0) {
-				const copyBtn = copyTitle(spanElement, /(?<=\/\s+)(.+)/);
-				title.appendChild(copyBtn);
-			}
-		});
-	})();
+	if (location.href.match(/subject\/\d+\/ep$/i)) (document.querySelector("div.line_detail")?.querySelectorAll("h6"))?.forEach((title) => {
+		const aElement = title.querySelector("a");
+		const spanElement = title.querySelector("span.tip");
+		if (aElement && aElement.textContent.length > 0) {
+			const copyBtn = copyTitle(aElement, /(?<=\d\.)(.+)/);
+			title.insertBefore(copyBtn, spanElement);
+		}
+		if (spanElement && spanElement.textContent.length > 0) {
+			const copyBtn = copyTitle(spanElement, /(?<=\/\s+)(.+)/);
+			title.appendChild(copyBtn);
+		}
+	});
 	function copyTitle(element, regex) {
 		const copyBtn = document.createElement("a");
 		copyBtn.className = "copy";

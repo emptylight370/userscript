@@ -5,16 +5,12 @@ import {
   GM_setValue,
 } from '$';
 
-(function () {
-  'use strict';
-
-  if (location.hostname !== 'i.gkd.li') return;
-
+if (location.hostname === 'i.gkd.li') {
   const target = GM_getValue('gkd_target', 'https://li.chenge.eu.org');
   const path = location.pathname;
   const search = location.search;
   location.href = target + path + search;
-})();
+}
 
 GM_registerMenuCommand('设置自定义目标域名', () => {
   const input = prompt(

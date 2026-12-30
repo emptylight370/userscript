@@ -1,0 +1,5 @@
+[tools]
+lefthook = "latest"
+node = "26"
+pnpm = "latest"
+prettier = "latest"

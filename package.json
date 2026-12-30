@@ -1,0 +1,19 @@
+{
+  "name": "userscript",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev:a": "vite --mode script-a",
+    "build": "tsc && node scripts/build-all.ts",
+    "build:clean": "tsc && node scripts/build-all.ts --clean",
+    "preview": "vite preview --mode script-a"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "npm-run-all2": "^9.1.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2",
+    "vite-plugin-monkey": "^9.0.0"
+  }
+}

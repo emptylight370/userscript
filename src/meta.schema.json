@@ -1,0 +1,57 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Userscript meta",
+  "description": "src/<脚本目录>/meta.json 的结构，构建时由 vite.config.ts 读取",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["name", "version"],
+  "properties": {
+    "$schema": {
+      "type": "string",
+      "description": "指向本 schema 的相对路径",
+      "default": "../meta.schema.json"
+    },
+    "name": {
+      "type": "string",
+      "description": "元数据 @name，同时决定产物名 dist/<name>.user.js"
+    },
+    "version": {
+      "type": "string",
+      "description": "元数据 @version"
+    },
+    "description": {
+      "type": "string",
+      "description": "元数据 @description"
+    },
+    "icon": {
+      "type": "string",
+      "description": "可选，脚本图标 @icon；不配置则不输出该行"
+    },
+    "match": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "匹配规则 @match，与 include 同组、至少配置一个"
+    },
+    "include": {
+      "type": "array",
+      "items": { "type": "string" },
+      "minItems": 1,
+      "description": "匹配规则 @include，与 match 同组、至少配置一个"
+    },
+    "custom": {
+      "type": "object",
+      "description": "附加元数据键值对，经 $extra 写入脚本头（@source 由 homepage 自动拼接，无需在此配置）",
+      "additionalProperties": {
+        "anyOf": [
+          { "type": "string" },
+          { "type": "array", "items": { "type": "string" } }
+        ]
+      }
+    }
+  },
+  "anyOf": [
+    { "required": ["match"] },
+    { "required": ["include"] }
+  ]
+}

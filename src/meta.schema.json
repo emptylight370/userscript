@@ -47,13 +47,21 @@
       "type": "array",
       "items": { "type": "string" },
       "minItems": 1,
-      "description": "匹配规则 @match，与 include 同组、至少配置一个"
+      "description": "匹配规则 @match，与 include 同组；页面脚本至少配一个，后台/定时脚本可省略"
     },
     "include": {
       "type": "array",
       "items": { "type": "string" },
       "minItems": 1,
-      "description": "匹配规则 @include，与 match 同组、至少配置一个"
+      "description": "匹配规则 @include，与 match 同组；页面脚本至少配一个，后台/定时脚本可省略"
+    },
+    "background": {
+      "type": "boolean",
+      "description": "ScriptCat 后台脚本，输出无值的 @background 行；配置后 match/include 可省略"
+    },
+    "crontab": {
+      "type": "string",
+      "description": "ScriptCat 定时脚本 crontab 表达式（本身即特殊后台脚本，无需再声明 background）；输出 @crontab \"<表达式>\"，配置后 match/include 可省略"
     },
     "custom": {
       "type": "object",
@@ -66,5 +74,10 @@
       }
     }
   },
-  "anyOf": [{ "required": ["match"] }, { "required": ["include"] }]
+  "anyOf": [
+    { "required": ["match"] },
+    { "required": ["include"] },
+    { "required": ["background"] },
+    { "required": ["crontab"] }
+  ]
 }

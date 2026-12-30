@@ -1,4 +1,4 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import monkey from 'vite-plugin-monkey';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -24,9 +24,13 @@ interface ScriptMeta {
   description?: string | LocaleText;
   /** 可选，脚本图标 @icon；不配置则不输出该行 */
   icon?: string;
-  /** 匹配规则，match 与 include 同组、至少配一个（二者都可选） */
+  /** 匹配规则，match 与 include 同组；页面脚本至少配一个，后台/定时脚本可省略 */
   match?: string[];
   include?: string[];
+  /** ScriptCat 后台脚本：输出无值的 @background 行，此时 match/include 可省略 */
+  background?: boolean;
+  /** ScriptCat 定时脚本：crontab 表达式，输出 @crontab "<表达式>"（本身即特殊后台脚本，无需再声明 background） */
+  crontab?: string;
   /** 附加元数据键值对，经 $extra 写入脚本头（@source 由 homepage 自动拼接，无需在此配置） */
   custom?: Record<string, string | string[]>;
 }
@@ -52,12 +56,13 @@ export default defineConfig(({ mode }) => {
     );
   }
 
-  // match 与 include 二选一，至少配置一个
+  // match 与 include 二选一，至少配置一个；ScriptCat 后台/定时脚本无需匹配页面，可省略
   const hasMatch = meta.match && meta.match.length > 0;
   const hasInclude = meta.include && meta.include.length > 0;
-  if (!hasMatch && !hasInclude) {
+  const isStandalone = Boolean(meta.background) || Boolean(meta.crontab);
+  if (!hasMatch && !hasInclude && !isStandalone) {
     throw new Error(
-      `[userscript] "${mode}" 的 meta.json 需要至少配置 match 或 include 之一`,
+      `[userscript] "${mode}" 的 meta.json 需要至少配置 match 或 include 之一（后台/定时脚本可改用 background 或 crontab）`,
     );
   }
 
@@ -70,6 +75,48 @@ export default defineConfig(({ mode }) => {
       `[userscript] "${mode}" 的 meta.json 多语言 name 对象需要包含 '' 键（默认名称）`,
     );
   }
+
+  // ScriptCat 的后台/定时脚本代码被包进 async 函数体执行，生命周期靠返回的 Promise 跟踪；
+  // monkey 产物是 IIFE 语句（Promise 被吞掉），此处把它改写为 `return IIFE;` 让 Promise 透出。
+  // 仅对声明了 background/crontab 的脚本生效——页面脚本以 script 标签注入，顶层 return 会语法错误。
+  const scriptCatReturn = (): Plugin => ({
+    name: 'userscript-scriptcat-return',
+    apply: 'build',
+    enforce: 'post',
+    generateBundle: {
+      order: 'post',
+      handler(_options, bundle) {
+        // monkey 把主脚本以 chunk 形式写回 bundle（meta/local 才是 asset）。
+        // ScriptCat 要求 exec() 返回 Promise 才跟踪生命周期（否则仅打
+        // "backscript return not promise" 日志），因此把 IIFE 改写为
+        // `return (async function(){...})();`：同步 throw 会转为 Promise
+        // 拒绝，CATRetryError 的 instanceof 判定与重试入队才能生效。
+        const injectReturn = (source: string): string => {
+          const syncIdx = source.indexOf('\n(function');
+          const asyncIdx = source.indexOf('\n(async function');
+          if (asyncIdx >= 0 && (syncIdx < 0 || asyncIdx < syncIdx)) {
+            // 插件已生成 async 包装（源码含顶层 await），只需 return 透出
+            const start = asyncIdx + 1;
+            return source.slice(0, start) + 'return ' + source.slice(start);
+          }
+          if (syncIdx < 0) return source;
+          // 同步包装：转 async，让异常以 Promise 拒绝的形式交给 ScriptCat
+          const start = syncIdx + 1;
+          return (
+            source.slice(0, start) + 'return (async ' + source.slice(start + 1)
+          );
+        };
+        for (const file of Object.values(bundle)) {
+          if (!file.fileName.endsWith('.user.js')) continue;
+          if (file.type === 'chunk') {
+            file.code = injectReturn(file.code);
+          } else if (file.type === 'asset') {
+            file.source = injectReturn(String(file.source));
+          }
+        }
+      },
+    },
+  });
 
   return {
     build: {
@@ -91,7 +138,12 @@ export default defineConfig(({ mode }) => {
           ...(hasInclude ? { include: meta.include } : {}),
           ...globalMeta,
           source,
-          $extra: meta.custom,
+          // ScriptCat 专有键：background 为无值标记行 @background，crontab 输出 @crontab "<表达式>"
+          $extra: {
+            ...(meta.background ? { background: '' } : {}),
+            ...(meta.crontab ? { crontab: meta.crontab } : {}),
+            ...meta.custom,
+          },
         },
         metaFile: true,
         transformMetadata({ target, entries }) {
@@ -100,6 +152,7 @@ export default defineConfig(({ mode }) => {
           return entries;
         },
       }),
+      ...(isStandalone ? [scriptCatReturn()] : []),
     ],
   };
 });

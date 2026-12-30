@@ -8,6 +8,7 @@ import { resolve } from 'node:path';
 const globalMeta = {
   namespace: 'https://github.com/emptylight370/userscript',
   homepage: 'https://github.com/emptylight370/userscript',
+  homepageURL: 'https://github.com/emptylight370/userscript',
   author: 'EmptyLight',
   supportURL: 'https://github.com/emptylight370/userscript/issues/new',
 };

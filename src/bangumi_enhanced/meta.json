@@ -1,0 +1,14 @@
+{
+  "$schema": "../meta.schema.json",
+  "name": { "": "Bangumi Enhanced", "zh-CN": "Bangumi增强" },
+  "version": "1.5.0",
+  "description": {
+    "": "Add some actions to bangumi.",
+    "zh-CN": "为bangumi添加一些功能。"
+  },
+  "icon": "https://bgm.tv/img/favicon.ico",
+  "match": ["https://bgm.tv/*", "https://bangumi.tv/*"],
+  "custom": {
+    "require": "https://scriptcat.org/lib/2253/1.0.1/show_message.js?sha384-Q0BbaLOJiTRt8J+rVUJmEyfqypzuAkkSPFfCETaElFACP1VhsCv9HVf9pXP5grl1"
+  }
+}

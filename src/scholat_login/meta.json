@@ -1,0 +1,11 @@
+{
+  "$schema": "../meta.schema.json",
+  "name": "Scholat login",
+  "version": "1.0.4",
+  "description": "Auto redirect to login page when open scholat website.",
+  "icon": "https://scholat.com/favicon.ico",
+  "match": ["https://www.scholat.com"],
+  "custom": {
+    "run-at": "document-end"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "../meta.schema.json",
+  "name": { "": "OpenTip Login", "zh-CN": "OpenTip登录" },
+  "version": "1.1.3",
+  "description": {
+    "": "Auto login to OpenTip. Currently some features are usable.",
+    "zh-CN": "自动登录到OpenTip。目前部分功能可用。"
+  },
+  "icon": "https://opentip.kaspersky.com/favicon.ico",
+  "match": ["https://opentip.kaspersky.com"],
+  "custom": {
+    "run-at": "document-end"
+  }
+}

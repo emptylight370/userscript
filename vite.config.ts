@@ -8,6 +8,8 @@ import { resolve } from 'node:path';
 const globalMeta = {
   namespace: 'https://github.com/emptylight370/userscript',
   homepage: 'https://github.com/emptylight370/userscript',
+  author: 'EmptyLight',
+  supportURL: 'https://github.com/emptylight370/userscript/issues/new',
 };
 
 /** src/<目录名>/meta.json 的结构 */
@@ -82,9 +84,10 @@ export default defineConfig(({ mode }) => {
         },
         metaFile: true,
         transformMetadata({ target, entries }) {
-    if (target === 'meta') return entries.filter(([key]) => key !== 'resource');
-    return entries;
-  },
+          if (target === 'meta')
+            return entries.filter(([key]) => key !== 'resource');
+          return entries;
+        },
       }),
     ],
   };

@@ -50,8 +50,5 @@
       }
     }
   },
-  "anyOf": [
-    { "required": ["match"] },
-    { "required": ["include"] }
-  ]
+  "anyOf": [{ "required": ["match"] }, { "required": ["include"] }]
 }

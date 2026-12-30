@@ -12,12 +12,15 @@ const globalMeta = {
   supportURL: 'https://github.com/emptylight370/userscript/issues/new',
 };
 
+/** 多语言文本：'' 为默认值，其余键为 locale 标签（如 zh-CN），输出为 @key:locale */
+type LocaleText = Record<string, string>;
+
 /** src/<目录名>/meta.json 的结构 */
 interface ScriptMeta {
-  /** 元数据 @name，同时决定产物名 dist/<name>.user.js */
-  name: string;
+  /** 元数据 @name（支持多语言对象）；产物文件名固定使用脚本目录名 */
+  name: string | LocaleText;
   version: string;
-  description?: string;
+  description?: string | LocaleText;
   /** 可选，脚本图标 @icon；不配置则不输出该行 */
   icon?: string;
   /** 匹配规则，match 与 include 同组、至少配一个（二者都可选） */
@@ -60,6 +63,13 @@ export default defineConfig(({ mode }) => {
   // 拼接脚本源码地址：homepage + GitHub blob 路径，指向该脚本的 main.ts（默认分支 main）
   const source = `${globalMeta.homepage}/blob/main/src/${mode}/main.ts`;
 
+  // 多语言 name 对象必须提供默认名（'' 键），缺失时插件会回退到 package.json.name
+  if (typeof meta.name !== 'string' && !meta.name['']) {
+    throw new Error(
+      `[userscript] "${mode}" 的 meta.json 多语言 name 对象需要包含 '' 键（默认名称）`,
+    );
+  }
+
   return {
     build: {
       outDir: 'dist',
@@ -69,8 +79,8 @@ export default defineConfig(({ mode }) => {
     plugins: [
       monkey({
         entry: `src/${mode}/main.ts`,
-        // 不指定时默认取 package.json.name，多脚本必须显式指定以免冲突
-        scriptFile: `${meta.name}.user.js`,
+        // 产物名使用脚本目录名，与 meta.json 中的显示名解耦
+        scriptFile: `${mode}.user.js`,
         userscript: {
           name: meta.name,
           version: meta.version,

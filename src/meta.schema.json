@@ -5,6 +5,22 @@
   "type": "object",
   "additionalProperties": false,
   "required": ["name", "version"],
+  "definitions": {
+    "localeText": {
+      "description": "多语言文本：'' 为默认值，其余键为 locale 标签（如 zh-CN），输出为 @key:locale",
+      "oneOf": [
+        { "type": "string" },
+        {
+          "type": "object",
+          "required": [""],
+          "propertyNames": {
+            "pattern": "^$|^[A-Za-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+          },
+          "additionalProperties": { "type": "string" }
+        }
+      ]
+    }
+  },
   "properties": {
     "$schema": {
       "type": "string",
@@ -12,16 +28,16 @@
       "default": "../meta.schema.json"
     },
     "name": {
-      "type": "string",
-      "description": "元数据 @name，同时决定产物名 dist/<name>.user.js"
+      "$ref": "#/definitions/localeText",
+      "description": "元数据 @name（支持多语言对象）；产物文件名固定使用脚本目录名"
     },
     "version": {
       "type": "string",
       "description": "元数据 @version"
     },
     "description": {
-      "type": "string",
-      "description": "元数据 @description"
+      "$ref": "#/definitions/localeText",
+      "description": "元数据 @description（支持多语言对象）"
     },
     "icon": {
       "type": "string",

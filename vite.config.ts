@@ -1,17 +1,21 @@
 import { defineConfig, type Plugin } from 'vite';
 import monkey from 'vite-plugin-monkey';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
 import { resolve } from 'node:path';
 
-/** 所有脚本共用的全局元数据 */
-const globalMeta = {
-  namespace: 'https://github.com/emptylight370/userscript',
-  homepage: 'https://github.com/emptylight370/userscript',
-  homepageURL: 'https://github.com/emptylight370/userscript',
-  author: 'EmptyLight',
-  supportURL: 'https://github.com/emptylight370/userscript/issues/new',
+// 全局元数据的权威来源是 package.json：author/homepage/homepageURL/supportURL/license
+// 由插件自动读取 package.json 对应字段补齐；namespace 与 @source 从 repository 派生。
+const pkg = createRequire(import.meta.url)('./package.json') as {
+  repository?: string | { url?: string };
 };
+const repoUrl =
+  typeof pkg.repository === 'string'
+    ? pkg.repository
+    : (pkg.repository?.url ?? '');
+// git URL（git+https://...git）转网页地址，裸 https 地址原样保留
+const repoHome = repoUrl.replace(/^git\+/, '').replace(/\.git$/, '');
 
 /** 多语言文本：'' 为默认值，其余键为 locale 标签（如 zh-CN），输出为 @key:locale */
 type LocaleText = Record<string, string>;
@@ -66,8 +70,8 @@ export default defineConfig(({ mode }) => {
     );
   }
 
-  // 拼接脚本源码地址：homepage + GitHub blob 路径，指向该脚本的 main.ts（默认分支 main）
-  const source = `${globalMeta.homepage}/blob/main/src/${mode}/main.ts`;
+  // 拼接脚本源码地址：仓库地址 + GitHub blob 路径，指向该脚本的 main.ts（默认分支 main）
+  const source = `${repoHome}/blob/main/src/${mode}/main.ts`;
 
   // 多语言 name 对象必须提供默认名（'' 键），缺失时插件会回退到 package.json.name
   if (typeof meta.name !== 'string' && !meta.name['']) {
@@ -136,7 +140,7 @@ export default defineConfig(({ mode }) => {
           ...(meta.icon ? { icon: meta.icon } : {}),
           ...(hasMatch ? { match: meta.match } : {}),
           ...(hasInclude ? { include: meta.include } : {}),
-          ...globalMeta,
+          namespace: repoHome,
           source,
           // ScriptCat 专有键：background 为无值标记行 @background，crontab 输出 @crontab "<表达式>"
           $extra: {

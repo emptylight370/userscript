@@ -1,7 +1,7 @@
 {
   "$schema": "../meta.schema.json",
   "name": "GKD快照审查器跳转",
-  "version": "1.1.4",
+  "version": "1.1.5",
   "description": "重定向 i.gkd.li 到第三方快照审查器",
   "match": ["https://i.gkd.li/*", "https://li.chenge.eu.org/*"],
   "custom": {

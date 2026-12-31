@@ -2,10 +2,11 @@
 // @name               Bangumi Enhanced
 // @name:zh-CN         Bangumi增强
 // @namespace          https://github.com/emptylight370/userscript
-// @version            1.5.2
+// @version            1.5.3
 // @author             EmptyLight
 // @description        Add some actions to bangumi.
 // @description:zh-CN  为bangumi添加一些功能。
+// @license            MPL-2.0
 // @icon               https://bgm.tv/img/favicon.ico
 // @homepage           https://github.com/emptylight370/userscript
 // @homepageURL        https://github.com/emptylight370/userscript

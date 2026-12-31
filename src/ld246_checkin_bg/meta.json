@@ -1,7 +1,7 @@
 {
   "$schema": "../meta.schema.json",
   "name": "打开链滴签到",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "打开链滴签到页触发签到脚本",
   "icon": "https://ld246.com/images/favicon-dark.png",
   "crontab": "* * once * *"

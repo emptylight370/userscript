@@ -1,7 +1,7 @@
 {
   "$schema": "../meta.schema.json",
   "name": "Microsoft Learn跳转中文版本",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "打开Microsoft Learn自动从英文跳转到中文版本",
   "match": ["https://learn.microsoft.com/*"],
   "custom": {

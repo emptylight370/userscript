@@ -1,9 +1,10 @@
 // ==UserScript==
 // @name         Itzmx签到脚本
 // @namespace    https://github.com/emptylight370/userscript
-// @version      1.2.4
+// @version      1.2.5
 // @author       EmptyLight
 // @description  自动完成itzmx论坛的签到
+// @license      MPL-2.0
 // @icon         https://bbs.itzmx.com/favicon.ico
 // @homepage     https://github.com/emptylight370/userscript
 // @homepageURL  https://github.com/emptylight370/userscript

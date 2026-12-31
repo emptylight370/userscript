@@ -1,7 +1,7 @@
 {
   "$schema": "../meta.schema.json",
   "name": { "": "Bangumi Enhanced", "zh-CN": "Bangumi增强" },
-  "version": "1.5.2",
+  "version": "1.5.3",
   "description": {
     "": "Add some actions to bangumi.",
     "zh-CN": "为bangumi添加一些功能。"

@@ -1,7 +1,7 @@
 {
   "$schema": "../meta.schema.json",
   "name": { "": "Better Nexus Mods", "zh-CN": "更好的Nexus Mods" },
-  "version": "1.3.3",
+  "version": "1.3.4",
   "description": {
     "": "Try to do something on nexusmods website.",
     "zh-CN": "尝试在nexusmods网站上做一些事情。"

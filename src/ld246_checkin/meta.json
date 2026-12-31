@@ -1,7 +1,7 @@
 {
   "$schema": "../meta.schema.json",
   "name": { "": "Liu Yun forum auto checkin", "zh-CN": "链滴社区自动签到" },
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": {
     "": "Auto click checkin button",
     "zh-CN": "自动点击签到按钮"

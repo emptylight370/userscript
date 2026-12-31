@@ -1,8 +1,13 @@
 {
   "name": "userscript",
+  "author": "EmptyLight",
   "private": true,
   "version": "0.0.0",
   "type": "module",
+  "homepage": "https://github.com/emptylight370/userscript",
+  "repository": "git+https://github.com/emptylight370/userscript.git",
+  "bugs": "https://github.com/emptylight370/userscript/issues/new",
+  "license": "MPL-2.0",
   "scripts": {
     "dev:bangumi_enhanced": "vite --mode bangumi_enhanced",
     "dev:gkd_redirect": "vite --mode gkd_redirect",

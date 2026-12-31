@@ -2,10 +2,11 @@
 // @name               Liu Yun forum video auto mute
 // @name:zh-CN         链滴社区视频自动静音
 // @namespace          https://github.com/emptylight370/userscript
-// @version            1.0.2
+// @version            1.0.3
 // @author             EmptyLight
 // @description        Auto mute video after load page
 // @description:zh-CN  页面加载后自动静音视频
+// @license            MPL-2.0
 // @icon               https://ld246.com/images/favicon-dark.png
 // @homepage           https://github.com/emptylight370/userscript
 // @homepageURL        https://github.com/emptylight370/userscript

@@ -9,9 +9,6 @@
   "bugs": "https://github.com/emptylight370/userscript/issues/new",
   "license": "MPL-2.0",
   "scripts": {
-    "dev:bangumi_enhanced": "vite --mode bangumi_enhanced",
-    "dev:gkd_redirect": "vite --mode gkd_redirect",
-    "dev:itzmx": "vite --mode itzmx",
     "build": "tsc && node scripts/build-all.ts --clean",
     "preview": "vite preview --mode script-a"
   },
